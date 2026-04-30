@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Appraisal — Pranav Kankekar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1e2d3d;
+  --bg2:#253545;
+  --bg3:#2d3f52;
+  --bg4:#354a5e;
+  --gold:#c8a84b;
+  --gold2:#e0c068;
+  --gold3:#f0d888;
+  --text:#f0ece4;
+  --text2:#c8bfb0;
+  --text3:#8a8070;
+  --bd:rgba(200,168,75,0.18);
+  --bd2:rgba(200,168,75,0.38);
+  --green:#5dbf8a;
+  --red:#e07878;
+  --blue:#6aaad4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+
+/* HEADER */
+.header{background:var(--bg2);padding:36px 48px 28px;border-bottom:1px solid var(--bd2);position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--gold) 30%,var(--gold2) 50%,var(--gold) 70%,transparent 100%)}
+.header::after{content:'';position:absolute;bottom:-80px;right:-80px;width:240px;height:240px;border-radius:50%;border:1px solid var(--bd);pointer-events:none}
+.co{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:500}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--text);margin-bottom:22px;letter-spacing:0.5px}
+.meta{display:flex;gap:36px;flex-wrap:wrap}
+.mi{display:flex;flex-direction:column;gap:3px}
+.ml{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);font-weight:500}
+.mv{font-size:13px;font-weight:500;color:var(--text)}
+
+/* TABS */
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--bd);padding:0 48px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.tab{background:none;border:none;border-bottom:2px solid transparent;padding:15px 20px;font-size:11px;font-weight:500;color:var(--text3);cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* PANELS */
+.panel{display:none;padding:28px 48px 48px;max-width:900px;margin:0 auto}
+.panel.active{display:block}
+
+/* SUMMARY */
+.sum-card{background:var(--bg2);border:1px solid var(--bd2);border-radius:14px;padding:24px 28px;margin-bottom:28px;position:relative;overflow:hidden}
+.sum-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sum-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.sum-ttl{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold);font-weight:500}
+.pg-wrap{display:flex;align-items:center;gap:10px}
+.pg-bar{width:100px;height:3px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.pg-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width 0.4s ease}
+.pg-txt{font-size:11px;color:var(--text3)}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.si{background:var(--bg3);border-radius:9px;padding:11px 13px;border:1px solid var(--bd)}
+.si-name{font-size:11px;color:var(--text2);margin-bottom:7px;line-height:1.3;min-height:28px}
+.badge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;display:inline-block;letter-spacing:0.2px}
+.rn{background:rgba(255,255,255,0.05);color:var(--text3);border:1px dashed rgba(138,128,112,0.5)}
+.rni{background:rgba(224,120,120,0.15);color:#f0a0a0;border:1px solid rgba(224,120,120,0.35)}
+.rme{background:rgba(106,170,212,0.15);color:#a8c8e8;border:1px solid rgba(106,170,212,0.35)}
+.ree{background:rgba(200,168,75,0.15);color:var(--gold2);border:1px solid var(--bd2)}
+.rfe{background:rgba(93,191,138,0.15);color:#90d8b0;border:1px solid rgba(93,191,138,0.35)}
+
+/* SECTION LABEL */
+.slbl{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--text3);margin-bottom:14px;font-weight:500}
+
+/* ATTRIBUTE BLOCKS */
+.ab{background:var(--bg2);border:1px solid var(--bd);border-radius:13px;margin-bottom:10px;overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s}
+.ab:hover{border-color:var(--bd2)}
+.ab.open{border-color:var(--bd2);box-shadow:0 4px 24px rgba(0,0,0,0.2)}
+.at{width:100%;background:none;border:none;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;gap:12px;transition:background 0.15s}
+.at:hover{background:rgba(255,255,255,0.02)}
+.al{display:flex;align-items:center;gap:14px}
+.anum{width:30px;height:30px;border-radius:50%;background:var(--bg3);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--gold);flex-shrink:0}
+.aname{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:0.3px}
+.chev{font-size:11px;color:var(--text3);transition:transform 0.25s;display:inline-block;flex-shrink:0}
+.open .chev{transform:rotate(180deg)}
+.abody{display:none;border-top:1px solid var(--bd)}
+.open .abody{display:block}
+.defbox{background:var(--bg3);padding:13px 22px;font-size:12px;color:var(--text2);line-height:1.65;border-bottom:1px solid var(--bd)}
+.deflbl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);font-weight:500;margin-bottom:4px}
+.ca{padding:24px 22px}
+.sub{margin-bottom:24px}
+.sub:last-child{margin-bottom:0}
+.shdr{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.slb{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.sline{flex:1;height:1px;background:var(--bd)}
+.bt{font-size:13.5px;line-height:1.88;color:var(--text2)}
+.bt p{margin-bottom:13px}
+.bt p:last-child{margin-bottom:0}
+.bt ul{margin:10px 0 13px 0;padding-left:0;list-style:none}
+.bt ul li{font-size:13px;padding:7px 0;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;color:var(--text2)}
+.bt ul li:last-child{border-bottom:none}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.clos{border-left:2px solid var(--gold);padding:13px 16px;margin-top:20px;font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--text2);line-height:1.6;border-radius:0 9px 9px 0;background:rgba(200,168,75,0.05)}
+
+/* RATING */
+.rsec{padding:16px 22px;border-top:1px solid var(--bd);background:var(--bg3)}
+.rlbl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:10px;font-weight:500}
+.rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rb{background:var(--bg4);border:1px solid var(--bd);border-radius:8px;padding:7px 15px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.rb:hover{border-color:var(--bd2);color:var(--text)}
+.rb.sni{background:rgba(224,120,120,0.15);color:#f0a0a0;border-color:rgba(224,120,120,0.4)}
+.rb.sme{background:rgba(106,170,212,0.15);color:#a8c8e8;border-color:rgba(106,170,212,0.4)}
+.rb.see{background:rgba(200,168,75,0.15);color:var(--gold2);border-color:var(--bd2)}
+.rb.sfe{background:rgba(93,191,138,0.15);color:#90d8b0;border-color:rgba(93,191,138,0.4)}
+
+/* COMMENTS */
+.csec{padding:16px 22px;border-top:1px solid var(--bd)}
+.clbl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:8px;font-weight:500}
+.cbox{width:100%;min-height:80px;background:var(--bg3);border:1px solid var(--bd);border-radius:9px;padding:11px 14px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);resize:vertical;line-height:1.6;outline:none;transition:border-color 0.2s}
+.cbox:focus{border-color:var(--bd2)}
+.cbox::placeholder{color:var(--text3)}
+.srow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.sbtn{background:var(--bg3);border:1px solid var(--bd2);border-radius:8px;padding:7px 18px;font-size:12px;font-weight:500;cursor:pointer;color:var(--gold);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.sbtn:hover{background:rgba(200,168,75,0.1)}
+.smsg{font-size:11px;color:var(--green);opacity:0;transition:opacity 0.3s}
+.smsg.show{opacity:1}
+
+/* SWOT */
+.sw-wrap{background:var(--bg2);border:1px solid var(--bd2);border-radius:13px;overflow:hidden;position:relative}
+.sw-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sw-hdr{padding:18px 26px;border-bottom:1px solid var(--bd);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text);letter-spacing:0.3px}
+.sw-grid{display:grid;grid-template-columns:1fr 1fr}
+.sw-cell{padding:24px 26px;border:0.5px solid var(--bd)}
+.sw-ch{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px}
+.sw-let{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1}
+.s .sw-let{color:#90d8b0}.s .sw-ch{border-bottom:1px solid rgba(93,191,138,0.3)}
+.w .sw-let{color:#f0a0a0}.w .sw-ch{border-bottom:1px solid rgba(224,120,120,0.3)}
+.o .sw-let{color:#a8c8e8}.o .sw-ch{border-bottom:1px solid rgba(106,170,212,0.3)}
+.t .sw-let{color:var(--gold2)}.t .sw-ch{border-bottom:1px solid var(--bd2)}
+.sw-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--text)}
+.sw-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.sw-txt{font-size:13px;line-height:1.78;color:var(--text2)}
+.sw-com{margin-top:16px;padding-top:16px;border-top:1px solid var(--bd)}
+
+/* EDITABLE CONTENT */
+.editable{outline:none;cursor:text;border-radius:4px;transition:background 0.15s;min-width:20px;display:inline-block}
+.editable:focus{background:rgba(200,168,75,0.08);outline:1px solid var(--bd2)}
+.edit-hint{font-size:10px;color:var(--text3);margin-bottom:6px;letter-spacing:0.5px;font-style:italic}
+
+/* FOOTER */
+.footer{text-align:center;font-size:10px;color:var(--text3);padding:28px 0 8px;letter-spacing:1px;border-top:1px solid var(--bd);margin:0 48px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="co">Crimson Interactive · Ulatus</div>
+  <h1>Self Appraisal Form</h1>
+  <div class="meta">
+    <div class="mi"><span class="ml">Employee</span><span class="mv" id="emp-name" contenteditable="true" class="editable" onblur="saveField('emp-name',this.textContent)">Pranav Kankekar</span></div>
+    <div class="mi"><span class="ml">Employee code</span><span class="mv" id="emp-code" contenteditable="true" class="editable" onblur="saveField('emp-code',this.textContent)">12847</span></div>
+    <div class="mi"><span class="ml">Designation</span><span class="mv" id="emp-desig" contenteditable="true" class="editable" onblur="saveField('emp-desig',this.textContent)">Senior Project Coordinator</span></div>
+    <div class="mi"><span class="ml">Appraisal period</span><span class="mv" id="emp-period" contenteditable="true" class="editable" onblur="saveField('emp-period',this.textContent)">October 2024 – April 2025</span></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('perf',this)">Performance</button>
+  <button class="tab" onclick="showTab('add',this)">Additional Feedback</button>
+  <button class="tab" onclick="showTab('swot',this)">SWOT</button>
+</div>
+
+<!-- PERFORMANCE -->
+<div class="panel active" id="panel-perf">
+  <div class="sum-card">
+    <div class="sum-top">
+      <span class="sum-ttl">Rating Summary</span>
+      <div class="pg-wrap">
+        <div class="pg-bar"><div class="pg-fill" id="pgf"></div></div>
+        <span class="pg-txt" id="pgt">0 of 8 rated</span>
+      </div>
+    </div>
+    <div class="sum-grid" id="sgrid"></div>
+  </div>
+  <div class="slbl">Performance Attributes</div>
+  <div id="awrap"></div>
+</div>
+
+<!-- ADDITIONAL FEEDBACK -->
+<div class="panel" id="panel-add">
+  <div class="slbl">Additional Feedback Questions</div>
+  <div id="qwrap"></div>
+</div>
+
+<!-- SWOT -->
+<div class="panel" id="panel-swot">
+  <div class="sw-wrap">
+    <div class="sw-hdr">SWOT Analysis</div>
+    <div class="sw-grid">
+      <div class="sw-cell s">
+        <div class="sw-ch"><span class="sw-let">S</span><div><div class="sw-name">Facilitating</div><div class="sw-sub">What helps you work better</div></div></div>
+        <div class="sw-txt" id="swot-s-content" contenteditable="true" onblur="saveField('swot-s-content',this.innerHTML)">Client exposure that keeps me close to the real problem. A natural inclination towards AI, automation and process thinking. The ability to build scripts and tools that translate understanding into output. These are the things that make me work better and they feed each other constantly.</div>
+        <div class="sw-com"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-swot-s" placeholder="Add your comments here..."></textarea><div class="srow"><button class="sbtn" onclick="saveC('swot-s')">Save Comment</button><span class="smsg" id="sm-swot-s">Saved ✓</span></div></div>
+      </div>
+      <div class="sw-cell w">
+        <div class="sw-ch"><span class="sw-let">W</span><div><div class="sw-name">Hindering</div><div class="sw-sub">What makes work difficult</div></div></div>
+        <div class="sw-txt" id="swot-w-content" contenteditable="true" onblur="saveField('swot-w-content',this.innerHTML)">The gap between responsibility and authority. I carry the weight of outcomes that require team alignment but without the formal ground to enforce accountability. Dependency on others to move things forward at the pace the project demands is the one thing I cannot script my way out of. It slows what could move faster.</div>
+        <div class="sw-com"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-swot-w" placeholder="Add your comments here..."></textarea><div class="srow"><button class="sbtn" onclick="saveC('swot-w')">Save Comment</button><span class="smsg" id="sm-swot-w">Saved ✓</span></div></div>
+      </div>
+      <div class="sw-cell o">
+        <div class="sw-ch"><span class="sw-let">O</span><div><div class="sw-name">Opportunities</div><div class="sw-sub">Skills to better utilize</div></div></div>
+        <div class="sw-txt" id="swot-o-content" contenteditable="true" onblur="saveField('swot-o-content',this.innerHTML)">Training and sharpening the team around the projects I understand deeply. Building tools that scale beyond my own desk and become part of how the organisation works. Getting closer to the earliest stages of client engagement where scoping and commercial decisions are made. Each of these is a natural extension of what I already do.</div>
+        <div class="sw-com"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-swot-o" placeholder="Add your comments here..."></textarea><div class="srow"><button class="sbtn" onclick="saveC('swot-o')">Save Comment</button><span class="smsg" id="sm-swot-o">Saved ✓</span></div></div>
+      </div>
+      <div class="sw-cell t">
+        <div class="sw-ch"><span class="sw-let">T</span><div><div class="sw-name">Threats</div><div class="sw-sub">What will obstruct work</div></div></div>
+        <div class="sw-txt" id="swot-t-content" contenteditable="true" onblur="saveField('swot-t-content',this.innerHTML)">Delayed inputs that compress timelines without compressing expectations. Processes that are undefined at the points where clarity matters most. Resource gaps that put the weight of multiple responsibilities on fewer shoulders than the work actually needs. These are external but their impact lands internally every time.</div>
+        <div class="sw-com"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-swot-t" placeholder="Add your comments here..."></textarea><div class="srow"><button class="sbtn" onclick="saveC('swot-t')">Save Comment</button><span class="smsg" id="sm-swot-t">Saved ✓</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Crimson Interactive · Ulatus · Annual Self Appraisal · Confidential</div>
+
+<script>
+const RS=[
+  {k:'ni',l:'Needs Improvement',bc:'sni',sc:'rni'},
+  {k:'me',l:'Meets Expectations',bc:'sme',sc:'rme'},
+  {k:'ee',l:'Exceeds Expectations',bc:'see',sc:'ree'},
+  {k:'fe',l:'Far Exceeds Expectations',bc:'sfe',sc:'rfe'}
+];
+
+const ATTRS=[
+  {id:'a1',n:1,name:'Communication',
+   def:'Written, verbal, or interpersonal abilities required to deal with supervisors, peers, and subordinates as needed to perform the job and resolve difficult situations.',
+   subs:[
+     {l:'Client Communication',t:`<p>I would like to layer my communication across the stakeholders I work with, starting with the one I enjoy the most.</p><p>Client engagement is honestly what gets me going. When I engage with a client I'm not just answering what they're asking. I'm trying to understand what they actually need, which sometimes is a different thing altogether.</p><p>That learning didn't happen overnight, nor was I given the opportunity to get into client communication early. But that's where communication itself helped me. There's a resource readily available to everyone at Ulatus, the business emails. I started studying them. How different scenarios were handled, how things flowed in a structured manner, how tone and intent were balanced together. And then I asked myself, how can I do this better? Not with canned responses but with a personal connect that actually means something.</p><p>Every email thread, every brief, every feedback cycle became a classroom. I was learning the language of client communication. What they valued, how they thought, what made them trust someone. Readily available resource, but well adapted.</p><p>Gradually when the opportunity came I started slow, robotic at first if I'm honest. But where a client showed a signal of connect I dropped my guard and met them there, aiming for retention, aiming for something beyond the transaction.</p><p>Clients aren't always right. I say that with full respect because knowing when to gently push back, when to bring a better idea to the table and get them nodding to it, that's not confrontation. That's care. We are the masters of our craft and that's the level of expertise I always thrive to carry.</p><p>The results speak through the relationship itself. When a client stops feeling like they're working with a vendor and starts feeling like you're part of their team, something shifts. The conversations get more open, the briefs get clearer, the friction disappears. That shift has happened with the clients I work with. And it didn't come from being agreeable. It came from being invested.</p><p>What I want to grow into next is the earliest layer of that relationship. The scoping calls, the discovery discussions, the quotations. I want to learn that language, understand how decisions get made at that level, so I can eventually contribute in a way that makes the whole process smoother for everyone.</p>`},
+     {l:'Peer and Upward Communication',t:`<p>When I joined Ulatus, more than documents and manuals I was drawn to how actual things were carried out. Not rushing past any layer of training but absorbing what people did, how they moved, how they handled things on the floor. I asked questions, I stayed curious, and the peer support I received was generous enough to let me learn the right way. I showed interest and the projects found me.</p><p>I was supporting multiple project managers across different projects. Not leading anything. But I treated every project like it had my name on it. Carefully driven and successfully proven was the mindset I carried in.</p><p>Even when no one asked, I kept my PMs informed. Weekly. Casually. Just slipping in updates because accountability shouldn't wait for someone to ask you for it.</p><p>The result was a working style that needed very little correction. Not because I never made mistakes but because I'd done enough homework to keep the chaos low before it started. Smooth, quiet, and hence no riot.</p>`},
+     {l:'Vendor Management',t:`<p>There's something I noticed early in this role that shifted how I thought about vendors entirely. We're a bridge. And bridges only work when both ends are stable.</p><p>Vendors aren't just execution arms. They're people with their own pressures, their own constraints. Instead of just pushing on deadlines I started communicating the why behind the urgency. People work differently when they understand the purpose behind the ask.</p><p>The result is vendor relationships that feel less transactional and more collaborative. And collaborative relationships deliver better work, more honestly, with far fewer last minute surprises.</p>`},
+     {l:'Team Communication',t:`<p>Team communication is the newest chapter and I'm writing it in real time.</p><p>I've recently been handed the opportunity to look after a team on a project that is genuinely massive. Clarity is the only currency that matters at this scale. A few hands won't move this. Everyone needs to know exactly what we're building and exactly why.</p><p>The understanding I'm building now is about people, not just processes. Identifying who thinks how, who needs what kind of direction, who rises when given ownership and who needs more structure.</p><p>The results are still being written. The sprints, the tracking, the rhythm of it. There's work still to be done and I know it. When I measure myself against the role I meet expectations. But in my own measure there are many miles still to go. And honestly, that's what keeps the game on.</p>`}
+   ],
+   clos:'Every stakeholder is a different language. The project delivers. But the relationship is what brings the next one.'},
+
+  {id:'a2',n:2,name:'Knowledge and Skills',
+   def:'Knowledge and skills required in this role. Confidence in expertise and awareness of team processes and company policies.',
+   subs:[{l:'',t:`<p>Basic skills are a given. What I want to talk about is how knowledge actually gets built and applied in the real world, because that's where it either means something or it doesn't.</p><p>When I was part of the Global team, handling multiple projects simultaneously, the process was everything. Things were well defined, fast moving, and the margin for error was thin. That environment was strict in the best way. It sharpened the ability to hold multiple threads at once without dropping any of them.</p><p>Working with clients like HMH, Heinemann and Carnegie is a different game entirely. These are not projects you inherit a process for. These are projects where you build the process as you go, because the nature of the work demands it. Agile in the truest sense. Every phase brings a new requirement and the process has to evolve with it.</p><p>What drives me here is not just keeping up with that evolution but staying ahead of it. I am actively working towards building prerequisite processes for specific project types, using AI to develop tools and models that strengthen quality, protect deadlines and bring more structure to how things flow.</p><p>I don't think about knowledge and skills from the lens of my role. I think about them from the lens of the work. What does this project need that doesn't exist yet. What can I build, automate or design to make things better than they were yesterday. That's the standard I hold myself to and it's the one I'll keep raising.</p>`}],
+   clos:'Grinding to learn, polishing to earn, what I build next, you will discern.'},
+
+  {id:'a3',n:3,name:'Deadline / Time Management',
+   def:'Approach to time management. How effectively deadlines are met and time is organized to accomplish tasks.',
+   subs:[
+     {l:'',t:`<p>When I know it's possible, I give everything into it and that's what time management means to me. Being prepared before the deadline is always safer than racing towards it. That's not just a habit, it's a principle.</p><p>When I joined the Global team, deadlines were sacred. One of the first things I discovered was a group on Cliq called deadline breaches. Instead of avoiding it I sat with it. I went through every past reason, every missed delivery. What if the vendor doesn't deliver? What if the linguist goes silent? What if files are missing at the last hour? Going through those cases taught me more about tracking than any training session ever could. Track the project. Crack the deadline. Don't let the project follow you at the verge. Touchwood, zero deadline breaches across every project I handled in the Global team.</p><p>There were moments of course. I had two options. Leave at the end of my shift, cite the vendor delay, and walk away clean. Or stay, push through, get it done, and deliver to the client on time. The first option would have kept me out of trouble. The second one let me end my day peacefully. I remember walking home as the sun came up. The city was just waking up and I was finally heading to bed. Regret? None. The work was done. The client had their delivery. I could sleep.</p>`},
+     {l:'Carnegie',t:`<p>My first project in the HMH pool was split across three people. Completion rates were 11%, 46% and 57%. I was the newcomer. Logic said give me the 57%. They gave me the 11%.</p><p>For a moment I genuinely felt targeted. Why me? First came the fear. Then something shifted. Forget the easier part. I've been handed the toughest one. That's an opportunity. The office was empty. I paused. Closed my eyes. Then it was action time.</p><p>I connected with every linguist in the pool, got everyone aligned, prepared a file split schedule, and got that 11% to 52% by the very next day. No sleep, tired, but the moment I walked back into that office and saw the number I felt energized. The project was delivered on time. I was the newest person in the room, sitting at the corner, and I was the happiest one there.</p><p>Client feedback (Arely): Great work Ulatus, I would like to work with you again.</p>`},
+     {l:'Heinemann',t:`<p>The Heinemann projects require prioritizing things in a fast paced environment. There's a final timeline and a moving schedule that I always thrive to follow at any cost. Deadlines here shuffle often but what the client needs on priority never moves. The client priority is the real benchmark. Knowing the difference between a deadline and a priority is something I've learned to navigate without being told.</p>`}
+   ],
+   clos:''},
+
+  {id:'a4',n:4,name:'Quality of Work',
+   def:'Rating of the overall quality of the appraisee\'s work output.',
+   subs:[{l:'',t:'<p>Can be best described by the people I work with.</p>'}],
+   clos:''},
+
+  {id:'a5',n:5,name:'Problem Solving',
+   def:'Examples of how the appraisee approached challenging situations. Confidence in making well-informed decisions under complexity.',
+   subs:[
+     {l:'',t:`<p>I was new, I sat in the corner, and somehow tasks had a way of finding my desk that weren't always mine to begin with. I kept quiet and got them done. But when I needed help, the room was empty. And that's exactly where I learned.</p><p>With no one to hand things back to I had to figure things out myself. The pipeline never paused, multiple projects ran at once, and the challenge was never one big thing. It was volume, velocity, and staying ahead of both. That corner seat and that silence didn't just teach me how to multitask. It taught me how to think before reacting. And thinking before reacting is the closest thing I have to a problem solving philosophy. From the corner to the middle is where I am now. Challenges are a daily romance.</p>`},
+     {l:'4500 Pages',t:`<p>Around 4500 pages. The client delivered them as single files. Our job was to form a structured book out of scattered bits. The structure was broken and the volume made any manual fix feel impossible before it even started.</p><p>I studied the material. Found the anchor, the logic holding the structure together underneath all the noise. Built a script that could automatically fix the sequencing. But a sample wasn't enough for me. Not at 4500 pages. So I built an audit tool to verify the entire page structure, no errors, no assumptions. The result passed. Clean. First time.</p>`},
+     {l:'Automation Philosophy',t:`<p>Automation is my favourite thing when coupled with work. It doesn't ask for a fancy UI or a complicated system. It asks for one thing. Logic. And I've seen enough fancy systems fail simply because the logic wasn't there underneath it.</p><p>I use tools as a support layer, not a replacement. I've been working with scripts to automate the repetitive. The next step is building tools that anyone can pick up. No technical knowledge needed, no manual to read. Just click and the work gets done. This isn't replacement. It's about tightening the process until there's no room left for it to slip.</p>`},
+     {l:'Client Escalations',t:`<p>Not every problem is technical. Some of the hardest ones land in your inbox. When things go wrong on our end, the client doesn't want an explanation. They want to know it won't happen again.</p><p>Consoling a client and reassuring a client are two very different things. Consoling is words. Reassuring is a plan. When slippage happens I don't just acknowledge it, I bring an action plan to the table. That's what makes a client feel like they're in capable hands. Not the apology. The action.</p>`}
+   ],
+   clos:`I'm confident enough to act when I've done the thinking. But self aware enough to know that complexity sometimes benefits from another perspective. I never seek a second opinion out of hesitation. Only out of intention.`},
+
+  {id:'a6',n:6,name:'Stakeholder Management',
+   def:'How the appraisee liaises with internal and external stakeholders. Relationship with clients and stakeholders.',
+   subs:[
+     {l:'Clients',t:`<p>Stakeholders for me aren't a category. They're people. And how you manage people has very little to do with process and everything to do with how well you understand what they actually need from you.</p><p>Clients are the main pillar and the one I think about most. A healthy client relationship doesn't just keep things alive. It brings more things in. The way I've approached it is simple. Start professional. Let it turn normal. Lead it towards retention.</p><p>With Heinemann that arc happened naturally. What began as structured, formal exchanges slowly became something warmer. The emails changed in tone, the conversations opened up, the trust built itself quietly over time. Nobody planned it. It just happened because the relationship was being tended to consistently. If you want a real glimpse of what that looks like, the email thread tells the story better than I can here.</p>`},
+     {l:'Peers and Managers',t:`<p>I'm genuinely grateful for the projects I've been placed on. Not the easy ones. The serious ones. What I've taken from working alongside my managers is not just how to follow a path but how to study one well enough to eventually build one. Observing, absorbing, and then figuring out a better way of handling things. Respectful, curious, and always learning.</p>`},
+     {l:'Team',t:`<p>A team is a book and every page has its own way of doing things. The job isn't to make every page look the same. It's to bind them together in a way that makes the whole thing worth reading.</p><p>The project I'm currently on has a team with real potential. Potential that needs sharper direction and tighter structure to fully surface. That's a space I'm actively looking to contribute to more meaningfully as my role evolves.</p>`},
+     {l:'Vendors and Linguists',t:`<p>I've tried to be a standpoint for every vendor and linguist who needed resolution. Not just a point of contact but someone who actually understands both sides of the conversation. I've made it a point to learn from them too. The composition side especially, since that's where the client's expectations are sharpest and where specialization matters most. Understand deeply, plan accordingly, and make sure both ends of the bridge feel stable enough to keep building on.</p>`}
+   ],
+   clos:'The project delivers. But the relationship is what brings the next one.'},
+
+  {id:'a7',n:7,name:'Initiatives',
+   def:'Proactive steps or new ideas to improve processes or solve problems. Innovative ideas or creative solutions introduced within the role or team.',
+   subs:[
+     {l:'Building the Toolkit',t:`<p>If there's one thing that drives me beyond the day to day, it's the question I can't stop asking. Can this be done better? Not differently for the sake of it. Better. Faster without losing quality. Cleaner without losing nuance. Safer without adding friction.</p><p>The first problem I kept running into was consistency. Text that didn't match the glossary, terminology that linguists had to hunt for manually, offensive or inconsistent words slipping through because the volume made human checking unreliable. The root cause wasn't negligence. It was the absence of a system that could catch what the human eye misses at scale.</p><p>The resolution was a highlighter tool, now used across the team, that detects inconsistent text, flags offensive words and identifies terms that fall outside the approved glossary. The tool also suggests the correct terminology inline, so linguists don't need to leave their workflow to hunt through a glossary document.</p>`},
+     {l:'The Growing Suite',t:`<p>Every workflow I touched had a gap somewhere. So I kept building.</p><p>A comments extractor that pulls annotations directly from a PDF into an excel, removing a manual transfer step entirely. A page extraction and comment deletion tool for targeted document cleanup. A metadata verification tool that validates consistency across any number of files simultaneously. A title extraction tool that compares English and Spanish files and pulls titles with accuracy. A file stringing tool that sequences files in a provided order without manual arrangement. Each one started the same way. A problem observed. A cause identified. A resolution built.</p>`},
+     {l:'The Dashboard',t:`<p>There was no quick way for the internal team to get an overview of English terms present in a PDF or flag spelling errors without going through the document manually. I built a dashboard that surfaces exactly that, an at-a-glance view of what needs attention before it becomes a client-facing issue. It's currently in a phase of refinement, growing with time and data, but the foundation is built and the direction is clear.</p>`},
+     {l:'DTP and Composition',t:`<p>Beyond the tools, I've also been proactively connecting with DTP vendors to understand the composition challenges that clients face at the delivery end. Understanding the specifications, tracing the root cause of recurring issues, and developing resolutions before they surface as client complaints. The best fix is always the one that happens before anyone notices there was a problem.</p>`},
+     {l:`What's Next`,t:`<p>I currently have in mind a set of tools I want to build, not because someone asked for them, but because I've spotted the gaps and I can't unsee them. Where I observe a gap, that's where I want to lap.</p><p>The first is a task tracking tool that gives the team a clearer operational view of tasks and project progress. The second is a cost tracker, a live dashboard that updates in real time and provides a percentage-wise breakdown of spend across stakeholders. One look at the dashboard and the picture is clear. The goal remains the same. The people who know the work shouldn't have to wrestle with the process. That's my job. Build it once, let everyone else just click.</p>`}
+   ],
+   clos:`Automation is my favourite thing when coupled with work. It doesn't ask for a fancy system. It asks for logic. And the person who provides that logic is still human. That's the role I'm building towards.`},
+
+  {id:'a8',n:8,name:'Teamwork',
+   def:'Collaboration with colleagues and contribution to team goals.',
+   subs:[{l:'',t:`<p>Every project I've worked on has had a piece of me in it. Not because it was required but because I never found a way to do it any other way. And that same instinct is what pulls me towards the team.</p><p>This chapter of managing a team is new. Honestly, for most of this year my head was deep in my own work. But even from that place, I showed up for people. When someone needed a hand I put my work aside and helped. Not because it was in my job description but because I'd rather lose an hour of my own time than watch someone make a mistake that affects the project.</p><p>What I want to build from here is more intentional. I want to use people effectively, in the best sense of that word. Help them understand the weight of the work, the seriousness of what we're building, the standards that matter and why. Knowledge doesn't stay useful if it stays with one person. It needs to move.</p><p>The honest part is this. I feel the responsibility but I don't yet have the formal authority to act fully on it. So I work within what I have. I stay available, I step in where I can, and I keep contributing to the team's goals the only way I know. By caring about the outcome as much as they should.</p>`}],
+   clos:'The authority will come. The care was always there.'}
+];
+
+const QS=[
+  {id:'q1',n:'01',title:'Job Satisfaction Score',
+   def:'On a scale of 0 to 10, how satisfied are you at your work? Rate your overall experience, 10 being the highest.',
+   ans:`<p>6. Every point of that 6 belongs to the work, the projects, and the problems worth solving. The number isn't a reflection of effort, because the effort has never been the question. What holds it at 6 is simple. The value I bring to this organisation and the value this organisation places on me are not the same number yet. This appraisal is my case for closing that distance. Not halfway. All the way.</p>`},
+  {id:'q2',n:'02',title:'Biggest Achievements',
+   def:'What do you consider to be your biggest achievements or accomplishments over the past year?',
+   ans:`<p>If I had to name one achievement that sits above everything else this year, it would be understanding.</p><p>Not a tool I built, not a deadline I held, not a client I retained. Understanding. Because everything else, the tools, the relationships, the processes, the results, all of it was downstream of that one thing. Understanding what the client actually needs before they say it. Understanding where a process will break before it does. Understanding what a vendor is really telling you when they say they'll try. Understanding what a project needs from you before it asks.</p><p>That's what this time here has been. One long, deliberate act of understanding. And once you have it, everything else gets easier to build.</p>`},
+  {id:'q3',n:'03',title:'Areas for Improvement',
+   def:'What are the areas where you believe you need improvement, and what steps have you taken or plan to take?',
+   ans:`<p>The area I want to improve most is my ability to build genuine accountability in the people around me. Not the kind that comes from authority or hierarchy. The kind that comes from understanding. Getting people to truly grasp the weight of the work, the seriousness of what we're building, and what's actually at stake when something slips.</p><p>Right now I can see the gaps in the team. I can feel where the seriousness is missing. But seeing a gap and knowing how to close it in people are two different skills entirely. Building that understanding in others, making them feel the ownership I feel, that's the muscle I'm developing.</p><p>The steps I'm taking are deliberate. I'm studying how accountability gets built without formal authority. I'm working on how I brief the team, making expectations clearer, making the consequences of a miss more tangible, and making people feel connected to the outcome rather than just assigned to a task. I haven't cracked it yet. But I know exactly what I'm trying to crack.</p>`},
+  {id:'q4',n:'04',title:'Career Goals',
+   def:'What are your career goals for the upcoming year, and how do you plan to work towards them?',
+   ans:`<p>The goal for the upcoming year is simple in intent but demanding in execution. I don't want projects to follow me. I want to follow the project and move it exactly the way it needs to go.</p><p>The first is formal project management knowledge. I've spent this year learning through doing. Now I want to meet the books. Learn the frameworks, the jargons, the methodologies that give language to everything I've been doing instinctively. Experience without structure has taken me far. Structure built on top of experience will take me further. If time allows, I want to appear for the PMP exam and earn that formal marker.</p><p>The second is team building. Not just having a team but constructing one deliberately. Identifying the right people for the right pieces, sharpening them, connecting them to the outcome, and assembling something that holds together under pressure.</p><p>The third is AI and automation. I want to keep building tools that make processes tighter, faster and more reliable. Not as a side interest but as a core contribution. The gap between how things are done today and how they could be done with the right tools is still wide. I intend to keep closing it.</p>`},
+  {id:'q5',n:'05',title:'Skills and Professional Development',
+   def:'Are there any skills you would like to develop further? What steps have you taken this year?',
+   ans:`<p>Improvement is visible in the work. But there's a layer of it that happens quietly, behind the screen, in the margins of the day where nobody is watching.</p><p>My commute to office became a classroom. Instead of letting that time pass, I asked myself a simple question. How can I use this time in a way that actually feeds back into my work? The answer was deliberate and consistent.</p>`,
+   certs:['Scrum: Advanced — Project Management Institute','AI in Project Management — LinkedIn','Customer Relationship Management Professional Certificate — CSCMP','Atlassian Agile Project Management Professional Certificate','Career Essentials in Project Management — Microsoft and LinkedIn','Career Essentials in Business Analysis — Microsoft and LinkedIn','Change Management Professional Certificate — LinkedIn Learning','Aha! Product Management Professional Certificate'],
+   ans2:`<p>None of these were assigned. None were suggested. Every one of them was a choice made in a local train, with a phone and an intent to not let the time go to waste. Going forward, the PMP certification is on the horizon.</p>`},
+  {id:'q6',n:'06',title:'Conflict Resolution',
+   def:'How have you handled conflicts or disagreements within the team or with clients?',
+   ans:`<p>I'd encourage you to get in touch with my manager and everyone I have worked with. To an extent, the vendors and linguists would also love to share their feedback on this. I have been their go to person for resolution and they will speak to this better than I ever could.</p>`},
+  {id:'q7',n:'07',title:'Feedback and Criticism',
+   def:'How do you feel about feedback received from peers and supervisors? Are you comfortable receiving constructive criticism?',
+   ans:`<p>Feedback from my managers has been something I've genuinely valued. I've always given an open hand to my manager to hold me accountable for everything I've been involved in. Even the right to yell at me if I get things wrong. I'll keep my head down, listen, and come back better with the learnings. That kind of trust in both directions is something I wish to have and something I work to deserve.</p><p>I communicate less. But here's something I want to say. Critical feedback is what excites me more. Good feedback feels good, I tend to live that moment right there in the hearing of it and then let it go. Improvement feedback hits differently. It stays with me. It sits on my shoulder until the results around it are delivered. That's not discomfort. That's fuel.</p>`},
+  {id:'q8',n:'08',title:'Suggestions for Change',
+   def:'Provide suggestions for things you would like to change or see changed in your role or the company.',
+   ans:`<p>This section exists for suggestions. Here is mine, and I mean every word of it.</p><p>Work should be the currency. The output. The impact. The value that is sitting in front of you right now, documented across every section of this form.</p><p>I have kept quiet about this for a long time. Longer than I should have. I let the work speak because I believed that good work eventually gets seen. And I still believe that. But belief without recognition is just patience with a deadline. That deadline is here.</p><p>I have managed people more experienced than me. I have built tools that make the entire team work easier. I manage clients that this organisation strives to retain. I show up before anyone asks, stay until the job is done, because the nature of this work demands an understanding that I have spent every day building. I have taken on responsibilities that go beyond any reasonable reading of my title and I have delivered on every single one of them. Without being asked. Without making noise about it. Just delivering.</p><p>The compensation I currently receive does not reflect any of that. And I want to be direct. That gap is not just a number on a payslip. It is something I carry home every night. It is the one thing at work that I cannot fix with a script, a tool, a process, or a better approach. It requires a decision from the people who have the authority to make it.</p><p>Here is what I want the people reading this to understand. What you have seen in this form is not everything. It is a fraction. There is more I am capable of, more I am already planning, more I am ready to build the moment the conditions allow it. What you see here is the beginning and the beginning alone has already delivered more than the role asked for. That is not a reason to defer. That is a reason to act now before the full version of this finds a stage that deserves it.</p><p>My expectations are not new information. That conversation has already happened with the management. What I am looking for now are results. In this appraisal. The expectations are known. I would have them land where they should.</p><p>People should be placed and paid based on what they produce. That is the one structural belief I hold and the one thing I am asking this organisation to act on.</p><p>I have given this everything I have. My time, my thinking, my late nights, my commute turned classroom, my relentless drive to come back better every single day. None of that was for me alone. The organisation has benefited from every hour of it. And where the organisation benefits, the people who make that happen should too.</p><p>The work is in front of you. Every page of this form is evidence. The decision is yours. I trust it will reflect what you see. And I trust that the people making it understand what it means to keep someone like this in the room.</p>`}
+];
+
+function sv(k,v){try{localStorage.setItem('pk_apr_'+k,v);}catch(e){}}
+function lv(k){try{return localStorage.getItem('pk_apr_'+k)||'';}catch(e){return'';}}
+function rl(k){const r=RS.find(x=>x.k===k);return r?r.l:'Not rated';}
+function rc(k){return k?'r'+k:'rn';}
+
+function saveField(id,val){sv('field_'+id,val);}
+function loadFields(){
+  ['emp-name','emp-code','emp-desig','emp-period'].forEach(id=>{
+    const v=lv('field_'+id);
+    if(v){const el=document.getElementById(id);if(el)el.textContent=v;}
+  });
+  ['swot-s-content','swot-w-content','swot-o-content','swot-t-content'].forEach(id=>{
+    const v=lv('field_'+id);
+    if(v){const el=document.getElementById(id);if(el)el.innerHTML=v;}
+  });
+}
+
+function buildSummary(){
+  const g=document.getElementById('sgrid');
+  g.innerHTML=ATTRS.map(a=>{
+    const k=lv('r-'+a.id);
+    return`<div class="si" id="si-${a.id}"><div class="si-name">${a.name}</div><span class="badge ${rc(k)}" id="sb-${a.id}">${rl(k)}</span></div>`;
+  }).join('');
+  updateProg();
+}
+
+function updateProg(){
+  const c=ATTRS.filter(a=>lv('r-'+a.id)).length;
+  document.getElementById('pgf').style.width=Math.round(c/8*100)+'%';
+  document.getElementById('pgt').textContent=c+' of 8 rated';
+}
+
+function buildAttrs(){
+  document.getElementById('awrap').innerHTML=ATTRS.map(a=>{
+    const subs=a.subs.map((s,si)=>{
+      const contentId=`content-${a.id}-${si}`;
+      const saved=lv('content_'+contentId);
+      const content=saved||s.t;
+      return`<div class="sub">${s.l?`<div class="shdr"><span class="slb">${s.l}</span><div class="sline"></div></div>`:''}<div class="bt" id="${contentId}" contenteditable="true" onblur="saveField('content_${contentId}',this.innerHTML)">${content}</div></div>`;
+    }).join('');
+    const closId=`clos-${a.id}`;
+    const savedClos=lv('field_content_'+closId);
+    const closContent=savedClos||(a.clos||'');
+    const clos=a.clos?`<div class="clos" id="${closId}" contenteditable="true" onblur="saveField('content_${closId}',this.innerHTML)">${closContent}</div>`:'';
+    const rbtns=RS.map(r=>{
+      const sel=lv('r-'+a.id)===r.k?r.bc:'';
+      return`<button class="rb ${sel}" onclick="setR('${a.id}','${r.k}',this)">${r.l}</button>`;
+    }).join('');
+    const sc=lv('c-'+a.id)||'';
+    return`<div class="ab" id="${a.id}">
+      <button class="at" onclick="tog('${a.id}')">
+        <div class="al"><div class="anum">${a.n}</div><div class="aname">${a.name}</div></div>
+        <span class="chev">▼</span>
+      </button>
+      <div class="abody">
+        <div class="defbox"><div class="deflbl">Definition</div>${a.def}</div>
+        <div class="ca">${subs}${clos}</div>
+        <div class="rsec"><div class="rlbl">Manager Rating</div><div class="rbtns">${rbtns}</div></div>
+        <div class="csec"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-${a.id}" placeholder="Add your comments here...">${sc}</textarea><div class="srow"><button class="sbtn" onclick="saveC('${a.id}')">Save Comment</button><span class="smsg" id="sm-${a.id}">Saved ✓</span></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildQs(){
+  document.getElementById('qwrap').innerHTML=QS.map(q=>{
+    let ansHtml=q.ans;
+    if(q.certs){
+      ansHtml+=`<ul>${q.certs.map(c=>`<li><span class="cdot"></span>${c}</li>`).join('')}</ul>`;
+      if(q.ans2)ansHtml+=q.ans2;
+    }
+    const contentId=`q-content-${q.id}`;
+    const saved=lv('content_'+contentId);
+    const content=saved||ansHtml;
+    const sc=lv('c-'+q.id)||'';
+    return`<div class="ab" id="${q.id}">
+      <button class="at" onclick="tog('${q.id}')">
+        <div class="al"><div class="anum">${q.n}</div><div class="aname">${q.title}</div></div>
+        <span class="chev">▼</span>
+      </button>
+      <div class="abody">
+        <div class="defbox"><div class="deflbl">Question</div>${q.def}</div>
+        <div class="ca"><div class="bt" id="${contentId}" contenteditable="true" onblur="saveField('content_${contentId}',this.innerHTML)">${content}</div></div>
+        <div class="csec"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-${q.id}" placeholder="Add your comments here...">${sc}</textarea><div class="srow"><button class="sbtn" onclick="saveC('${q.id}')">Save Comment</button><span class="smsg" id="sm-${q.id}">Saved ✓</span></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function tog(id){document.getElementById(id).classList.toggle('open');}
+
+function setR(id,k,btn){
+  sv('r-'+id,k);
+  btn.closest('.rbtns').querySelectorAll('.rb').forEach(b=>{RS.forEach(r=>b.classList.remove(r.bc));});
+  btn.classList.add(RS.find(r=>r.k===k).bc);
+  const sb=document.getElementById('sb-'+id);
+  if(sb){sb.className='badge '+rc(k);sb.textContent=rl(k);}
+  updateProg();
+}
+
+function saveC(id){
+  const ta=document.getElementById('sc-'+id);
+  if(!ta)return;
+  sv('c-'+id,ta.value);
+  const msg=document.getElementById('sm-'+id);
+  if(msg){msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2500);}
+}
+
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+buildAttrs();
+buildQs();
+buildSummary();
+loadFields();
+
+['swot-s','swot-w','swot-o','swot-t'].forEach(id=>{
+  const v=lv('c-'+id);
+  if(v){const t=document.getElementById('sc-'+id);if(t)t.value=v;}
+});
+</script>
+</body>
+</html>
