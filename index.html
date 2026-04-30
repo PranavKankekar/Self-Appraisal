@@ -144,9 +144,45 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .editable{outline:none;cursor:text;border-radius:4px;transition:background 0.15s;min-width:20px;display:inline-block}
 .editable:focus{background:rgba(200,168,75,0.08);outline:1px solid var(--bd2)}
 .edit-hint{font-size:10px;color:var(--text3);margin-bottom:6px;letter-spacing:0.5px;font-style:italic}
+.bt[contenteditable]{border-radius:8px;padding:4px 6px;margin:-4px -6px;transition:background 0.15s}
+.bt[contenteditable]:hover{background:rgba(200,168,75,0.04);outline:1px dashed var(--bd);cursor:text}
+.bt[contenteditable]:focus{background:rgba(200,168,75,0.07);outline:1px solid var(--bd2)}
+.clos[contenteditable]:hover{cursor:text;background:rgba(200,168,75,0.08)}
+.clos[contenteditable]:focus{background:rgba(200,168,75,0.1);outline:1px solid var(--bd2)}
+.save-content-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.sc-btn{background:var(--bg3);border:1px solid var(--bd2);border-radius:7px;padding:5px 14px;font-size:11px;font-weight:500;cursor:pointer;color:var(--gold);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.sc-btn:hover{background:rgba(200,168,75,0.1)}
+.sc-msg{font-size:11px;color:var(--green);opacity:0;transition:opacity 0.3s}
+.sc-msg.show{opacity:1}
+.edit-tip{font-size:10px;color:var(--text3);padding:6px 22px 0;font-style:italic}
 
 /* FOOTER */
 .footer{text-align:center;font-size:10px;color:var(--text3);padding:28px 0 8px;letter-spacing:1px;border-top:1px solid var(--bd);margin:0 48px}
+
+/* EXPORT BAR */
+.export-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:var(--bg2);border-top:1px solid var(--bd2);margin-top:0;gap:16px}
+.export-note{font-size:12px;color:var(--text3);font-style:italic}
+.export-btn{background:var(--gold);border:none;border-radius:9px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;color:var(--bg);font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.3px}
+.export-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* PRINT STYLES */
+@media print{
+  .tabs,.export-bar,.at .chev,.rsec,.csec .srow,.save-content-row,.edit-tip{display:none!important}
+  .header{padding:24px 32px 20px}
+  .panel{display:block!important;padding:16px 32px}
+  .ab{border-radius:8px;margin-bottom:14px;break-inside:avoid}
+  .abody{display:block!important}
+  .at{pointer-events:none}
+  body{background:#fff;color:#1a1a1a}
+  :root{--bg:#fff;--bg2:#f5f5f5;--bg3:#eeeeee;--bg4:#e5e5e5;--text:#1a1a1a;--text2:#333;--text3:#666;--bd:rgba(0,0,0,0.12);--bd2:rgba(0,0,0,0.2);--gold:#8a6d1a;--gold2:#b08c22}
+  .header::before{display:none}
+  .print-section-title{display:block!important;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:#8a6d1a;padding:16px 0 8px;border-bottom:1px solid #ddd;margin-bottom:14px}
+  .manager-response-block{background:#f9f6ee;border:1px solid #ddd;border-radius:6px;padding:12px 16px;margin-top:10px}
+  .manager-response-label{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#8a6d1a;font-weight:600;margin-bottom:6px}
+  .manager-response-text{font-size:13px;color:#1a1a1a;line-height:1.6}
+  .rating-display{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-top:6px}
+}
+.print-section-title{display:none}
 </style>
 </head>
 <body>
@@ -158,7 +194,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="mi"><span class="ml">Employee</span><span class="mv" id="emp-name" contenteditable="true" class="editable" onblur="saveField('emp-name',this.textContent)">Pranav Kankekar</span></div>
     <div class="mi"><span class="ml">Employee code</span><span class="mv" id="emp-code" contenteditable="true" class="editable" onblur="saveField('emp-code',this.textContent)">12847</span></div>
     <div class="mi"><span class="ml">Designation</span><span class="mv" id="emp-desig" contenteditable="true" class="editable" onblur="saveField('emp-desig',this.textContent)">Senior Project Coordinator</span></div>
-    <div class="mi"><span class="ml">Appraisal period</span><span class="mv" id="emp-period" contenteditable="true" class="editable" onblur="saveField('emp-period',this.textContent)">October 2024 – April 2025</span></div>
+    <div class="mi"><span class="ml">Appraisal period</span><span class="mv" id="emp-period" contenteditable="true" class="editable" onblur="saveField('emp-period',this.textContent)">October 2024 – April 2026</span></div>
   </div>
 </div>
 
@@ -217,6 +253,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
       </div>
     </div>
   </div>
+</div>
+
+<div class="export-bar">
+  <span class="export-note">When done reviewing, export a PDF to share your responses with Pranav.</span>
+  <button class="export-btn" onclick="exportPDF()">⬇ Export as PDF</button>
 </div>
 
 <div class="footer">Crimson Interactive · Ulatus · Annual Self Appraisal · Confidential</div>
@@ -340,6 +381,18 @@ function loadFields(){
     const v=lv('field_'+id);
     if(v){const el=document.getElementById(id);if(el)el.innerHTML=v;}
   });
+  ATTRS.forEach(a=>{
+    a.subs.forEach((s,si)=>{
+      const v=lv('content_content-'+a.id+'-'+si);
+      if(v){const el=document.getElementById('content-'+a.id+'-'+si);if(el)el.innerHTML=v;}
+    });
+    const cv=lv('content_clos-'+a.id);
+    if(cv){const el=document.getElementById('clos-'+a.id);if(el)el.innerHTML=cv;}
+  });
+  QS.forEach(q=>{
+    const v=lv('content_q-content-'+q.id);
+    if(v){const el=document.getElementById('q-content-'+q.id);if(el)el.innerHTML=v;}
+  });
 }
 
 function buildSummary(){
@@ -363,12 +416,13 @@ function buildAttrs(){
       const contentId=`content-${a.id}-${si}`;
       const saved=lv('content_'+contentId);
       const content=saved||s.t;
-      return`<div class="sub">${s.l?`<div class="shdr"><span class="slb">${s.l}</span><div class="sline"></div></div>`:''}<div class="bt" id="${contentId}" contenteditable="true" onblur="saveField('content_${contentId}',this.innerHTML)">${content}</div></div>`;
+      return`<div class="sub">${s.l?`<div class="shdr"><span class="slb">${s.l}</span><div class="sline"></div></div>`:''}<div class="bt" id="${contentId}" contenteditable="true">${content}</div></div>`;
     }).join('');
     const closId=`clos-${a.id}`;
-    const savedClos=lv('field_content_'+closId);
+    const savedClos=lv('content_'+closId);
     const closContent=savedClos||(a.clos||'');
-    const clos=a.clos?`<div class="clos" id="${closId}" contenteditable="true" onblur="saveField('content_${closId}',this.innerHTML)">${closContent}</div>`:'';
+    const clos=a.clos?`<div class="clos" id="${closId}" contenteditable="true">${closContent}</div>`:'';
+    const saveContentId=`save-content-${a.id}`;
     const rbtns=RS.map(r=>{
       const sel=lv('r-'+a.id)===r.k?r.bc:'';
       return`<button class="rb ${sel}" onclick="setR('${a.id}','${r.k}',this)">${r.l}</button>`;
@@ -381,7 +435,8 @@ function buildAttrs(){
       </button>
       <div class="abody">
         <div class="defbox"><div class="deflbl">Definition</div>${a.def}</div>
-        <div class="ca">${subs}${clos}</div>
+        <div class="edit-tip">Click on any text below to edit your response</div>
+        <div class="ca" id="ca-${a.id}">${subs}${clos}<div class="save-content-row"><button class="sc-btn" onclick="saveContent('${a.id}')">Save My Response</button><span class="sc-msg" id="scm-${a.id}">Saved ✓</span></div></div>
         <div class="rsec"><div class="rlbl">Manager Rating</div><div class="rbtns">${rbtns}</div></div>
         <div class="csec"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-${a.id}" placeholder="Add your comments here...">${sc}</textarea><div class="srow"><button class="sbtn" onclick="saveC('${a.id}')">Save Comment</button><span class="smsg" id="sm-${a.id}">Saved ✓</span></div></div>
       </div>
@@ -407,7 +462,8 @@ function buildQs(){
       </button>
       <div class="abody">
         <div class="defbox"><div class="deflbl">Question</div>${q.def}</div>
-        <div class="ca"><div class="bt" id="${contentId}" contenteditable="true" onblur="saveField('content_${contentId}',this.innerHTML)">${content}</div></div>
+        <div class="edit-tip">Click on any text below to edit your response</div>
+        <div class="ca"><div class="bt" id="${contentId}" contenteditable="true">${content}</div><div class="save-content-row"><button class="sc-btn" onclick="saveQContent('${q.id}')">Save My Response</button><span class="sc-msg" id="scm-${q.id}">Saved ✓</span></div></div>
         <div class="csec"><div class="clbl">Manager Comments</div><textarea class="cbox" id="sc-${q.id}" placeholder="Add your comments here...">${sc}</textarea><div class="srow"><button class="sbtn" onclick="saveC('${q.id}')">Save Comment</button><span class="smsg" id="sm-${q.id}">Saved ✓</span></div></div>
       </div>
     </div>`;
@@ -433,6 +489,26 @@ function saveC(id){
   if(msg){msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2500);}
 }
 
+function saveContent(aid){
+  const a=ATTRS.find(x=>x.id===aid);
+  if(!a)return;
+  a.subs.forEach((s,si)=>{
+    const el=document.getElementById('content-'+aid+'-'+si);
+    if(el)sv('content_content-'+aid+'-'+si,el.innerHTML);
+  });
+  const closEl=document.getElementById('clos-'+aid);
+  if(closEl)sv('content_clos-'+aid,closEl.innerHTML);
+  const msg=document.getElementById('scm-'+aid);
+  if(msg){msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2500);}
+}
+
+function saveQContent(qid){
+  const el=document.getElementById('q-content-'+qid);
+  if(el)sv('content_q-content-'+qid,el.innerHTML);
+  const msg=document.getElementById('scm-'+qid);
+  if(msg){msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2500);}
+}
+
 function showTab(id,btn){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
@@ -449,6 +525,22 @@ loadFields();
   const v=lv('c-'+id);
   if(v){const t=document.getElementById('sc-'+id);if(t)t.value=v;}
 });
+
+function exportPDF(){
+  // First expand all sections
+  document.querySelectorAll('.ab').forEach(el=>el.classList.add('open'));
+  // Add print section titles
+  const titles=['Performance Attributes','Additional Feedback','SWOT Analysis'];
+  // Trigger print
+  setTimeout(()=>{
+    window.print();
+    // Collapse back after print dialog
+    setTimeout(()=>{
+      document.querySelectorAll('.ab').forEach(el=>el.classList.remove('open'));
+    },1000);
+  },300);
+}
+
 </script>
 </body>
 </html>
